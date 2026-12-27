@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08101c"><title>Hudson Approach | New York ATC</title><link rel="stylesheet" href="game.css"><link rel="icon" href="mark.svg"></head>
+<body>
+<header>
+<div class="brand"><img src="mark.svg" alt=""><strong>HUDSON <span>APPROACH</span></strong></div>
+<div class="tempo"><span class="clock"><i data-i="clock"></i><span id="clock">14:00:00</span><span>Z</span></span><button id="pause" aria-label="Pause" title="Pause (Space)"><i data-i="pause"></i></button><div class="rates"><button class="on" data-rate="1">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button></div></div>
+<div class="sys"><span class="score" title="Shift score"><i data-i="cup"></i><b id="score">0</b></span><button id="sound" aria-label="Mute sound" title="Radio audio"><i data-i="volume"></i></button><button id="help" aria-label="How to play" title="How to play (?)"><i data-i="help"></i></button></div>
+</header>
+<main>
+<section id="scope" aria-label="New York radar">
+<canvas id="radar" aria-label="Radar map. Select an aircraft here or from the flight list."></canvas>
+<button id="level" class="floating" title="Choose shift"><i data-i="layers"></i><span><small id="levelNum">LEVEL 01</small><b id="levelName">First Contact</b></span><i data-i="down"></i><span class="objective"><i data-i="land"></i><b id="count">0 / 1</b></span></button>
+<div class="compass"><svg viewBox="0 0 64 70"><circle cx="32" cy="40" r="26" fill="#091420a6" stroke="#65869e" stroke-opacity=".6"/><circle cx="32" cy="40" r="23" fill="none" stroke="#879eb0" stroke-width="3" stroke-dasharray="1 5.02"/><path fill="#c5dbea" d="M32 21L39 45 32 40 25 45Z"/><path fill="#668098" d="M32 40L39 45 32 58 25 45Z"/><text fill="#d3dfec" x="32" y="11" text-anchor="middle" font-size="12" font-weight="bold">N</text></svg></div>
+<div id="zoom"><div class="floating"><button id="in" aria-label="Zoom in"><i data-i="plus"></i></button><button id="out" aria-label="Zoom out"><i data-i="minus"></i></button></div><button class="floating" id="fit" aria-label="Center radar" title="Reset radar view"><i data-i="focus"></i></button></div>
+<div id="toast" role="status"></div><button id="resume" class="floating" hidden><i data-i="play"></i> Resume</button>
+<div id="readout"><span id="scale"></span><span id="metar"><i data-i="wind"></i> 040° 8 KT</span><span id="weather">VFR</span></div>
+</section>
+<section id="coach" class="floating"><div class="guide"><i data-i="headset"></i><b id="lesson">TUTORIAL</b><span id="steps"></span><button id="skip">Skip tutorial</button></div><div id="hint" aria-live="polite"></div></section>
+<aside>
+<div class="console">
+<div class="bar"><h2>Flight control</h2><button id="traffic"><i data-i="list"></i><span id="flightCount">3 flights</span><i data-i="down"></i></button></div>
+<div id="identity"><span class="jet"><i data-i="jet"></i></span><div><div class="callsign"><strong id="callsign">JBU214</strong><small id="tag">Arrival</small></div><span id="company">JetBlue · Airbus A320</span></div></div>
+<div id="settings"></div>
+<div class="actions"><button id="route"><i data-i="route"></i><span>Direct JFK</span></button><button id="hold"><i data-i="hold"></i><span>Hold</span></button></div>
+<button id="clear"><i data-i="land"></i><span>Clear to land</span></button>
+<div id="routeInfo"></div>
+</div>
+<section id="comms"><button id="radio"><i data-i="radio"></i><b>Radio log</b><span>119.1 MHz</span><i data-i="expand"></i></button><div id="log"></div></section>
+</aside>
+</main>
+<dialog id="modal"><div class="bar"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="contents"></div></dialog>
+<script src="sim.js"></script><script src="map.js"></script><script src="game.js"></script></body></html>
